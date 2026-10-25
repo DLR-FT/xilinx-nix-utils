@@ -39,6 +39,12 @@
       default = "./.";
     };
 
+    projectXpr = lib.mkOption {
+      type = with lib.types; nullOr singleLineStr;
+      description = "Specifes the Vivado project file *.xpr. When null, the build scripts tries to find the *.xpr file.";
+      default = "./${config.hwplat.name}/${config.hwplat.name}.xpr";
+    };
+
     extraPatches = lib.mkOption {
       type = with lib.types; listOf path;
       description = "Specifies extra patches to apply to the source directory before the build.";
@@ -63,6 +69,7 @@
 
           sourceTcl = config.hwplat.sourceTcl;
           originDir = config.hwplat.originDir;
+          projectXpr = config.hwplat.projectXpr;
           extraPatches = config.hwplat.extraPatches;
         }
       );

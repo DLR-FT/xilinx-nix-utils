@@ -9,6 +9,7 @@
 
   sourceTcl ? "./vivado.tcl",
   originDir ? "./.",
+  projectXpr ? "./${name}/${name}.xpr",
 
   extraPatches ? [ ],
 }@args:
@@ -40,10 +41,20 @@ stdenv.mkDerivation (finalAttrs: {
         --project_name ${name}
     ''}
 
-    prj_file=$(find . -type f -name "*.xpr")
+    ${
+      if projectXpr != null then
+        ''
+          prj_file=${projectXpr}
+        ''
+      else
+        ''
+          prj_file=$(find . -maxdepth 2 -type f -name "*.xpr" -print -quit)
+        ''
+    }
+
     if [ ! -e "$prj_file" ]; then
-      echo "Project *.xpr not found!"
-      exit 1
+      echo "$prj_file not found!"
+        exit 1
     fi
 
     prj_dir=$(dirname $prj_file)

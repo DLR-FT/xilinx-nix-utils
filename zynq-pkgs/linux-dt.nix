@@ -13,6 +13,7 @@
   proc,
   extraLops ? [ ],
   extraDtsi ? [ ],
+  extraIncludePaths ? [ ],
   extraPatches ? [ ],
 }@args:
 
@@ -63,21 +64,25 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir ../linux-dt/extra
     ${lib.strings.concatMapStrings (x: ''
-      cp -- ${x} ../linux-dt/extra/${builtins.baseNameOf x}
-      echo -e "#include \"extra/${builtins.baseNameOf x}\"" >> ../linux-dt/system.dts
+      cp -- ${x} ../linux-dt/extra/${baseNameOf x}
+      echo -e "#include \"extra/${baseNameOf x}\"" >> ../linux-dt/system.dts
     '') extraDtsi}
 
     runHook postConfigure
   '';
 
-  buildPhase = ''
-    runHook preBuild
+  buildPhase =
+    let
+      includesStr = lib.strings.concatMapStringsSep " " (path: "-I${path}") extraIncludePaths;
+    in
+    ''
+      runHook preBuild
 
-    gcc -E -nostdinc -I ../sdt/include -undef -D__DTS__ -x assembler-with-cpp -o ../linux-dt/system.dts.pp ../linux-dt/system.dts
-    dtc -I dts -O dtb -o ../linux-dt/system.dtb ../linux-dt/system.dts.pp
+      gcc -E -nostdinc -I ../sdt/include ${includesStr} -undef -D__DTS__ -x assembler-with-cpp -o ../linux-dt/system.dts.pp ../linux-dt/system.dts
+      dtc -@ -I dts -O dtb -o ../linux-dt/system.dtb ../linux-dt/system.dts.pp
 
-    runHook postBuild
-  '';
+      runHook postBuild
+    '';
 
   installPhase = ''
     runHook preInstall

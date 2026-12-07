@@ -67,6 +67,12 @@
       default = [ ];
     };
 
+    extraIncludePaths = lib.mkOption {
+      type = with lib.types; listOf path;
+      description = "Specifies extra include paths that are passed to the pre-processor invocation.";
+      default = [ ];
+    };
+
     extraPatches = lib.mkOption {
       type = with lib.types; listOf path;
       description = "Specifies extra patches to apply to the source directory before the build.";
@@ -93,6 +99,7 @@
           proc = config.linux-dt.procId;
           extraLops = config.linux-dt.extraLops;
           extraDtsi = config.linux-dt.extraDtsi;
+          extraIncludePaths = config.linux-dt.extraIncludePaths;
           extraPatches = config.linux-dt.extraPatches;
         }
       );

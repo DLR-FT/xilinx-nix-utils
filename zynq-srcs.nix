@@ -1,17 +1,30 @@
 final: prev: {
   zynq-srcs = {
-    bootgen-src = prev.fetchFromGitHub {
-      owner = "Xilinx";
-      repo = "bootgen";
-      rev = "xilinx_v2025.2";
-      hash = "sha256-F1daWkZwcvejmtjF5xjGvE9Y9FrYVsGNreRWVdacjIk=";
+    bootgen-src = prev.applyPatches {
+      name = "bootgen-src-patched";
+      src = prev.fetchFromGitHub {
+        owner = "Xilinx";
+        repo = "bootgen";
+        rev = "xilinx_v2025.2";
+        hash = "sha256-F1daWkZwcvejmtjF5xjGvE9Y9FrYVsGNreRWVdacjIk=";
+      };
+      # https://github.com/Xilinx/bootgen/pull/42
+      patches = [ ./patches/bootgen-pr42.patch ];
     };
 
-    embeddedsw-src = prev.fetchFromGitHub {
-      owner = "Xilinx";
-      repo = "embeddedsw";
-      rev = "xilinx_v2025.2";
-      hash = "sha256-kYHIt+zmn+supLPZxOblVbaU969FjNPEa/qGcv5pDLY=";
+    embeddedsw-src = prev.applyPatches {
+      name = "embeddedsw-src-patched";
+      src = prev.fetchFromGitHub {
+        owner = "Xilinx";
+        repo = "embeddedsw";
+        rev = "xilinx_v2025.2";
+        hash = "sha256-kYHIt+zmn+supLPZxOblVbaU969FjNPEa/qGcv5pDLY=";
+      };
+
+      # https://github.com/Xilinx/embeddedsw/issues/373
+      postPatch = ''
+        find . -type f -print0 | xargs -0 sed -i "s/cmake_minimum_required(VERSION 3\.3)/cmake_minimum_required(VERSION 3.15)/"
+      '';
     };
 
     sdt-src = prev.fetchFromGitHub {

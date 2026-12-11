@@ -128,7 +128,6 @@
             "xilinx-unified"
             "zynq-boards"
             "zynq-modules"
-            "zynq-patches"
             "zynq-pkgs"
             "zynq-srcs"
           ];

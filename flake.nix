@@ -3,8 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    devshell.url = "github:numtide/devshell";
-    devshell.inputs.nixpkgs.follows = "nixpkgs";
     treefmt.url = "github:numtide/treefmt-nix";
     treefmt.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -13,7 +11,6 @@
     {
       self,
       nixpkgs,
-      devshell,
       treefmt,
     }:
     let
@@ -51,8 +48,6 @@
 
           self.overlays.default
           self.overlays.xilinx-lab
-
-          devshell.overlays.default
         ];
       };
 
@@ -79,27 +74,18 @@
       };
 
       devShells.${system} = {
-        default = pkgs.devshell.mkShell {
-          name = "xilinx-nix-utils";
-          imports = [ "${devshell}/extra/git/hooks.nix" ];
-
-          packages = [ ];
-
-          git.hooks = {
-            enable = true;
-            pre-commit.text = ''
-              nix fmt
-              nix flake check
-            '';
-          };
+        default = pkgs.mkShell {
+          packages = [
+            treefmtEval.config.build.wrapper
+          ];
         };
 
-        xilinx-lab = pkgs.devshell.mkShell {
+        xilinx-lab = pkgs.mkShell {
           name = "xilinx-lab";
           packages = [ pkgs.xilinx-lab ];
         };
 
-        xilinx-unified = pkgs.devshell.mkShell {
+        xilinx-unified = pkgs.mkShell {
           name = "xilinx-unified";
           packages = [ pkgs.xilinx-unified ];
         };

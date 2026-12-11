@@ -14,6 +14,7 @@
   sdt,
   plat,
   proc,
+  extraCFlags ? [ ],
   extraPatches ? [ ],
 }@args:
 
@@ -69,36 +70,71 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [ ] ++ extraPatches;
 
-  configurePhase = ''
-    runHook preConfigure
+  configurePhase =
+    let
+      extraCFlagsStr = lib.concatMapStringsSep "\n" (
+        cflag: "string(APPEND TOOLCHAIN_C_FLAGS \" ${cflag}\")"
+      ) extraCFlags;
+    in
+    ''
+      runHook preConfigure
 
-    export ESW_REPO=$(realpath .)
+      export ESW_REPO=$(realpath .)
 
-    echo "set(CMAKE_C_COMPILER ${stdenv.cc.targetPrefix}gcc)" >> ./cmake/toolchainfiles/${toolchainFile}
-    echo "set(CMAKE_CXX_COMPILER ${stdenv.cc.targetPrefix}g++)" >> ./cmake/toolchainfiles/${toolchainFile}
-    echo "set(CMAKE_ASM_COMPILER ${stdenv.cc.targetPrefix}gcc)" >> ./cmake/toolchainfiles/${toolchainFile}
-    echo "set(CMAKE_AR ${stdenv.cc.targetPrefix}ar)" >> ./cmake/toolchainfiles/${toolchainFile}
-    echo "set(CMAKE_SIZE ${stdenv.cc.targetPrefix}size)" >> ./cmake/toolchainfiles/${toolchainFile}
+      echo "set(CMAKE_C_COMPILER ${stdenv.cc.targetPrefix}gcc)" >> ./cmake/toolchainfiles/${toolchainFile}
+      echo "set(CMAKE_CXX_COMPILER ${stdenv.cc.targetPrefix}g++)" >> ./cmake/toolchainfiles/${toolchainFile}
+      echo "set(CMAKE_ASM_COMPILER ${stdenv.cc.targetPrefix}gcc)" >> ./cmake/toolchainfiles/${toolchainFile}
+      echo "set(CMAKE_AR ${stdenv.cc.targetPrefix}ar)" >> ./cmake/toolchainfiles/${toolchainFile}
+      echo "set(CMAKE_SIZE ${stdenv.cc.targetPrefix}size)" >> ./cmake/toolchainfiles/${toolchainFile}
 
-    mkdir ./fsbl-bsp
-    pushd ./fsbl-bsp
-    python $ESW_REPO/scripts/pyesw/repo.py -st $ESW_REPO
-    python $ESW_REPO/scripts/pyesw/create_bsp.py -t ${template} -s ${sdt}/system-top.dts -p ${proc} ${lib.strings.optionalString (lib.strings.hasInfix "cortexa53" proc) "-m ${mode}"}
-    popd
+      cat << 'EOF' >> ./cmake/toolchainfiles/${toolchainFile}
+      ${extraCFlagsStr}
+      EOF
 
-    mkdir ./fsbl
-    pushd ./fsbl
-    python $ESW_REPO/scripts/pyesw/repo.py -st $ESW_REPO
-    python $ESW_REPO/scripts/pyesw/create_app.py -t ${template} -d ../fsbl-bsp
-    popd
+      mkdir ./fsbl-bsp
+      pushd ./fsbl-bsp
+      python $ESW_REPO/scripts/pyesw/repo.py -st $ESW_REPO
+      python $ESW_REPO/scripts/pyesw/create_bsp.py -t ${template} -s ${sdt}/system-top.dts -p ${proc} ${lib.strings.optionalString (lib.strings.hasInfix "cortexa53" proc) "-m ${mode}"}
+      popd
 
-    runHook postConfigure
-  '';
+      mkdir ./fsbl
+      pushd ./fsbl
+      python $ESW_REPO/scripts/pyesw/repo.py -st $ESW_REPO
+      python $ESW_REPO/scripts/pyesw/create_app.py -t ${template} -d ../fsbl-bsp
+      popd
+
+      runHook postConfigure
+    '';
 
   buildPhase = ''
     runHook preBuild
 
     python $ESW_REPO/scripts/pyesw/build_app.py --ws_dir ./fsbl --build_dir ./fsbl/build
+
+    # cmake -G "Ninja" \
+    #   -DSUBDIR_LIST="ALL" \
+    #   -DCMAKE_LIBRARY_PATH=$(realpath ./fsbl-bsp/lib) \
+    #   -DCMAKE_INCLUDE_PATH=$(realpath ./fsbl-bsp/include) \
+    #   -DCMAKE_MODULE_PATH=$(realpath ./fsbl-bsp) \
+    #   -DCMAKE_TOOLCHAIN_FILE=$(realpath ./fsbl-bsp/${toolchainFile}) \
+    #   -DCMAKE_SPECS_FILE=$(realpath ./fsbl-bsp/Xilinx.spec) \
+    #   -B ./fsbl-bsp/libsrc/build_configs/gen_bsp \
+    #   ./fsbl-bsp
+
+    # cmake --build ./fsbl-bsp/libsrc/build_configs/gen_bsp --parallel $NIX_BUILD_CORES
+    # cmake --install ./fsbl-bsp/libsrc/build_configs/gen_bsp
+
+    # mkdir ./fsbl/build
+    # cmake -G "Ninja" \
+    #   -DCMAKE_LIBRARY_PATH=$(realpath ./fsbl-bsp/lib) \
+    #   -DCMAKE_INCLUDE_PATH=$(realpath ./fsbl-bsp/include) \
+    #   -DCMAKE_MODULE_PATH=$(realpath ./fsbl-bsp) \
+    #   -DCMAKE_TOOLCHAIN_FILE=$(realpath ./fsbl-bsp/${toolchainFile}) \
+    #   -DCMAKE_SPECS_FILE=$(realpath ./fsbl-bsp/Xilinx.spec) \
+    #   -B ./fsbl/build \
+    #   ./fsbl/src
+
+    # cmake --build ./fsbl/build --parallel $NIX_BUILD_CORES
 
     runHook postBuild
   '';

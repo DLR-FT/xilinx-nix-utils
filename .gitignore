@@ -1,4 +1,5 @@
-**/result
 **.jou
 **.log
 .direnv
+result
+result-*

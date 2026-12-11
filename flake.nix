@@ -92,6 +92,7 @@
       devShells.${system} = {
         default = pkgs.mkShell {
           packages = [
+            pkgs.deadnix
             treefmtEval.config.build.wrapper
           ];
         };

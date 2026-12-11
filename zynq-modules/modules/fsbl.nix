@@ -41,6 +41,13 @@
       description = "Specifies the Zynq processor (ps7_cortexa9_0, psu_cortexa53_0, ...) for which the FSBL is build.";
     };
 
+    extraCFlags = lib.mkOption {
+      type = with lib.types; listOf singleLineStr;
+      description = "Specifies extra CFlags that will be appended to the CMake toolchain file.";
+      default = [ ];
+      example = [ "-DFSBL_DEBUG_INFO=1" ];
+    };
+
     extraPatches = lib.mkOption {
       type = with lib.types; listOf path;
       description = "Specifies extra patches to apply to the source directory before the build.";
@@ -89,6 +96,7 @@
           sdt = config.fsbl.systemDeviceTree;
           plat = config.plat;
           proc = config.fsbl.procId;
+          extraCFlags = config.fsbl.extraCFlags;
           extraPatches = config.fsbl.extraPatches;
         }
       );

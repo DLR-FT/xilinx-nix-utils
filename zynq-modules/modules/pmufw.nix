@@ -36,6 +36,12 @@
       description = "Specifies the Zynq processor (psu_pmu_0, ...) for which the PMU firmware is build.";
     };
 
+    extraCFlags = lib.mkOption {
+      type = with lib.types; listOf singleLineStr;
+      description = "Specifies extra CFlags that will be appended to the CMake toolchain file.";
+      default = [ ];
+    };
+
     extraPatches = lib.mkOption {
       type = with lib.types; listOf path;
       description = "Specifies extra patches to apply to the source directory before the build.";
@@ -76,6 +82,7 @@
           sdt = config.pmufw.systemDeviceTree;
           plat = config.plat;
           proc = config.pmufw.procId;
+          extraCFlags = config.pmufw.extraCFlags;
           extraPatches = config.pmufw.extraPatches;
         }
       );

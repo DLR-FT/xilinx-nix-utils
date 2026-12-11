@@ -22,9 +22,7 @@ let
       -xsa ${xsa} \
       ${lib.strings.optionalString (boardDts != null) "-board_dts ${boardDts}"} \
       ${
-        lib.strings.optionalString (
-          extraDtsi != null
-        ) "-user_dts ../extra-dtsi/${builtins.baseNameOf extraDtsi}"
+        lib.strings.optionalString (extraDtsi != null) "-user_dts ../extra-dtsi/${baseNameOf extraDtsi}"
       } \
       -dir ./build
     sdtgen generate_sdt
@@ -58,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir ./extra-dtsi
 
     ${lib.strings.optionalString (extraDtsi != null) ''
-      cp -r -- ${extraDtsi} ./extra-dtsi/${builtins.baseNameOf extraDtsi}
+      cp -r -- ${extraDtsi} ./extra-dtsi/${baseNameOf extraDtsi}
     ''}
   '';
 
@@ -68,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     xsct <(echo ${lib.escapeShellArg sdtTcl})
 
     gcc -E -nostdinc -undef -D__DTS__ -x assembler-with-cpp -o ./build/system-top.dts.pp ./build/system-top.dts
-    dtc -I dts -O dtb -o ./build/system-top.dtb ./build/system-top.dts.pp
+    dtc -@ -I dts -O dtb -o ./build/system-top.dtb ./build/system-top.dts.pp
 
     runHook postBuild
   '';

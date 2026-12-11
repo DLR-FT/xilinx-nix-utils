@@ -52,8 +52,24 @@
       };
 
       treefmtEval = treefmt.lib.evalModule pkgs ./treefmt.nix;
+
+      inherit (nixpkgs) lib;
     in
     {
+      # for CI
+      ciJobs = {
+        checks = lib.attrsets.recurseIntoAttrs (self.checks or { });
+        homeConfigurations = lib.attrsets.recurseIntoAttrs (
+          lib.attrsets.mapAttrs (name: value: value.activationPackage) (self.homeConfigurations or { })
+        );
+        nixosConfigurations = lib.attrsets.recurseIntoAttrs (
+          lib.attrsets.mapAttrs (name: value: value.config.system.build.toplevel) (
+            self.nixosConfigurations or { }
+          )
+        );
+        packages = lib.attrsets.recurseIntoAttrs (self.packages or { });
+      };
+
       packages.${system} = rec {
         xilinx-unified = pkgs.xilinx-unified;
         xilinx-lab = pkgs.xilinx-lab;
@@ -105,23 +121,27 @@
       checks.${system}.formatting = treefmtEval.config.build.check self;
 
       # Merge common overlays into a single overlay
-      overlays.default =
-        final: prev:
-        prev.lib.foldl (prev: overlay: prev // (overlay final prev)) prev [
-          self.overlays.xilinx-unified
-          self.overlays.zynq-srcs
-          self.overlays.zynq-patches
-          self.overlays.zynq-pkgs
-          self.overlays.zynq-modules
-          self.overlays.zynq-boards
-        ];
+      overlays =
+        let
+          overlayNames = [
+            "xilinx-lab"
+            "xilinx-unified"
+            "zynq-boards"
+            "zynq-modules"
+            "zynq-patches"
+            "zynq-pkgs"
+            "zynq-srcs"
+          ];
 
-      overlays.xilinx-lab = import ./xilinx-lab.nix;
-      overlays.xilinx-unified = import ./xilinx-unified.nix;
-      overlays.zynq-srcs = import ./zynq-srcs.nix;
-      overlays.zynq-patches = import ./zynq-patches.nix;
-      overlays.zynq-pkgs = import ./zynq-pkgs.nix;
-      overlays.zynq-modules = import ./zynq-modules.nix;
-      overlays.zynq-boards = import ./zynq-boards.nix;
+          overlays = lib.attrsets.genAttrs overlayNames (o: import (./. + "/${o}.nix"));
+        in
+        overlays
+        // {
+          default =
+            final: prev:
+            prev.lib.foldl (prev: overlay: prev // (overlay final prev)) prev (
+              lib.attrsets.attrValues overlays
+            );
+        };
     };
 }

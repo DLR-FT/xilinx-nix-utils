@@ -1,0 +1,524 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0xBE632CEF4938BF17",
+      "device": "xczu4eg-sfvc784-1-e",
+      "name": "serialtrace",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2025.2.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "axis_data_fifo_0": "",
+      "serial_trace_adapter_0": "",
+      "aurora_8b10b_0": "",
+      "util_vector_logic_0": ""
+    },
+    "ports": {
+      "sys_clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "serialtrace_clk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "trace_clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "serialtrace_trace_clk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "125000000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "rst": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_HIGH"
+          }
+        }
+      },
+      "trace_data": {
+        "type": "data",
+        "direction": "I",
+        "left": "31",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "serial_refclk_p": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "serialtrace_serial_refclk_p",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "156250000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "serial_refclk_n": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "serialtrace_serial_refclk_n",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "156250000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "serial_tx_p": {
+        "type": "data",
+        "direction": "O",
+        "left": "0",
+        "right": "1",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "serial_tx_n": {
+        "type": "data",
+        "direction": "O",
+        "left": "0",
+        "right": "1",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "serial_tx_lock": {
+        "type": "data",
+        "direction": "O",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "serial_tx_channel_up": {
+        "type": "data",
+        "direction": "O",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "fifo_full": {
+        "type": "data",
+        "direction": "O",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "fifo_half_full": {
+        "type": "data",
+        "direction": "O",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      }
+    },
+    "components": {
+      "axis_data_fifo_0": {
+        "vlnv": "xilinx.com:ip:axis_data_fifo:2.0",
+        "ip_revision": "17",
+        "xci_name": "serialtrace_axis_data_fifo_0_0",
+        "xci_path": "ip/serialtrace_axis_data_fifo_0_0/serialtrace_axis_data_fifo_0_0.xci",
+        "inst_hier_path": "axis_data_fifo_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "FIFO_DEPTH": {
+            "value": "32"
+          },
+          "HAS_AFULL": {
+            "value": "1"
+          },
+          "HAS_PROG_FULL": {
+            "value": "1"
+          },
+          "HAS_TKEEP": {
+            "value": "1"
+          },
+          "HAS_TLAST": {
+            "value": "1"
+          },
+          "IS_ACLK_ASYNC": {
+            "value": "1"
+          },
+          "PROG_FULL_THRESH": {
+            "value": "16"
+          },
+          "SYNCHRONIZATION_STAGES": {
+            "value": "2"
+          },
+          "TDATA_NUM_BYTES": {
+            "value": "8"
+          }
+        },
+        "interface_ports": {
+          "S_AXIS": {
+            "bd_attributes": {
+              "BRIDGES": {
+                "value": "M_AXIS",
+                "value_src": "auto"
+              },
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            },
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "mode": "Slave",
+            "bridges": [
+              "M_AXIS"
+            ]
+          },
+          "M_AXIS": {
+            "bd_attributes": {
+              "TYPE": {
+                "value": "INTERIOR",
+                "value_src": "auto"
+              }
+            }
+          }
+        }
+      },
+      "serial_trace_adapter_0": {
+        "vlnv": "xilinx.com:module_ref:serial_trace_adapter_axis:1.0",
+        "ip_revision": "1",
+        "xci_name": "serialtrace_serial_trace_adapter_0_0",
+        "xci_path": "ip/serialtrace_serial_trace_adapter_0_0/serialtrace_serial_trace_adapter_0_0.xci",
+        "inst_hier_path": "serial_trace_adapter_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "gBytes": {
+            "value": "8"
+          }
+        },
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "serial_trace_adapter_axis",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iClk": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "125000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "default_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "serialtrace_trace_clk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "iRst": {
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "user_prop"
+              }
+            }
+          },
+          "iData": {
+            "direction": "I",
+            "left": "31",
+            "right": "0",
+            "parameters": {
+              "LAYERED_METADATA": {
+                "value": "undef",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "oData": {
+            "direction": "O",
+            "left": "63",
+            "right": "0"
+          },
+          "oValid": {
+            "direction": "O"
+          },
+          "oLast": {
+            "direction": "O"
+          },
+          "oKeep": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          }
+        }
+      },
+      "aurora_8b10b_0": {
+        "vlnv": "xilinx.com:ip:aurora_8b10b:11.1",
+        "ip_revision": "26",
+        "xci_name": "serialtrace_aurora_8b10b_0_0",
+        "xci_path": "ip/serialtrace_aurora_8b10b_0_0/serialtrace_aurora_8b10b_0_0.xci",
+        "inst_hier_path": "aurora_8b10b_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "Backchannel_mode": {
+            "value": "Timer"
+          },
+          "C_AURORA_LANES": {
+            "value": "2"
+          },
+          "C_DRP_IF": {
+            "value": "false"
+          },
+          "C_LANE_WIDTH": {
+            "value": "4"
+          },
+          "C_LINE_RATE": {
+            "value": "6.25"
+          },
+          "C_REFCLK_FREQUENCY": {
+            "value": "156.25"
+          },
+          "C_USE_BYTESWAP": {
+            "value": "true"
+          },
+          "Dataflow_Config": {
+            "value": "TX-only_Simplex"
+          },
+          "SupportLevel": {
+            "value": "1"
+          }
+        }
+      },
+      "util_vector_logic_0": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "5",
+        "xci_name": "serialtrace_util_vector_logic_0_0",
+        "xci_path": "ip/serialtrace_util_vector_logic_0_0/serialtrace_util_vector_logic_0_0.xci",
+        "inst_hier_path": "util_vector_logic_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "not"
+          },
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      }
+    },
+    "interface_nets": {
+      "axis_data_fifo_0_M_AXIS": {
+        "interface_ports": [
+          "axis_data_fifo_0/M_AXIS",
+          "aurora_8b10b_0/USER_DATA_S_AXI_TX"
+        ]
+      }
+    },
+    "nets": {
+      "aurora_8b10b_0_tx_channel_up": {
+        "ports": [
+          "aurora_8b10b_0/tx_channel_up",
+          "serial_tx_channel_up"
+        ]
+      },
+      "aurora_8b10b_0_tx_lock": {
+        "ports": [
+          "aurora_8b10b_0/tx_lock",
+          "serial_tx_lock"
+        ]
+      },
+      "aurora_8b10b_0_txn": {
+        "ports": [
+          "aurora_8b10b_0/txn",
+          "serial_tx_n"
+        ]
+      },
+      "aurora_8b10b_0_txp": {
+        "ports": [
+          "aurora_8b10b_0/txp",
+          "serial_tx_p"
+        ]
+      },
+      "aurora_8b10b_0_user_clk_out": {
+        "ports": [
+          "aurora_8b10b_0/user_clk_out",
+          "axis_data_fifo_0/m_axis_aclk"
+        ]
+      },
+      "axis_data_fifo_0_almost_full": {
+        "ports": [
+          "axis_data_fifo_0/almost_full",
+          "fifo_full"
+        ]
+      },
+      "axis_data_fifo_0_prog_full": {
+        "ports": [
+          "axis_data_fifo_0/prog_full",
+          "fifo_half_full"
+        ]
+      },
+      "rst_1": {
+        "ports": [
+          "rst",
+          "serial_trace_adapter_0/iRst",
+          "aurora_8b10b_0/tx_system_reset",
+          "aurora_8b10b_0/gt_reset",
+          "util_vector_logic_0/Op1"
+        ]
+      },
+      "serial_refclk_n_1": {
+        "ports": [
+          "serial_refclk_n",
+          "aurora_8b10b_0/gt_refclk1_n"
+        ]
+      },
+      "serial_refclk_p_1": {
+        "ports": [
+          "serial_refclk_p",
+          "aurora_8b10b_0/gt_refclk1_p"
+        ]
+      },
+      "serial_trace_adapter_0_oData": {
+        "ports": [
+          "serial_trace_adapter_0/oData",
+          "axis_data_fifo_0/s_axis_tdata"
+        ]
+      },
+      "serial_trace_adapter_0_oKeep": {
+        "ports": [
+          "serial_trace_adapter_0/oKeep",
+          "axis_data_fifo_0/s_axis_tkeep"
+        ]
+      },
+      "serial_trace_adapter_0_oLast": {
+        "ports": [
+          "serial_trace_adapter_0/oLast",
+          "axis_data_fifo_0/s_axis_tlast"
+        ]
+      },
+      "serial_trace_adapter_0_oValid": {
+        "ports": [
+          "serial_trace_adapter_0/oValid",
+          "axis_data_fifo_0/s_axis_tvalid"
+        ]
+      },
+      "sys_clk_1": {
+        "ports": [
+          "sys_clk",
+          "aurora_8b10b_0/init_clk_in"
+        ]
+      },
+      "trace_clk_1": {
+        "ports": [
+          "trace_clk",
+          "serial_trace_adapter_0/iClk",
+          "axis_data_fifo_0/s_axis_aclk"
+        ]
+      },
+      "trace_data_1": {
+        "ports": [
+          "trace_data",
+          "serial_trace_adapter_0/iData"
+        ]
+      },
+      "util_vector_logic_0_Res": {
+        "ports": [
+          "util_vector_logic_0/Res",
+          "axis_data_fifo_0/s_axis_aresetn"
+        ]
+      }
+    }
+  }
+}

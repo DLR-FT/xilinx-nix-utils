@@ -68,6 +68,7 @@
         kria-kr260 = pkgs.zynq-boards.kria-kr260;
         trenz-arduzynq = pkgs.zynq-boards.trenz-arduzynq;
         trenz-te0706 = pkgs.zynq-boards.trenz-te0706;
+        trenz-tebf0818-serialtrace = pkgs.zynq-boards.trenz-tebf0818-serialtrace;
 
         zynq-options-md =
           let

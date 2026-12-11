@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2025-2026 wucke13
+#
+# SPDX-License-Identifier: Apache-2.0
+
+stages:
+  - info
+  - check
+  - build
+
+default:
+  tags: [nix]
+  before_script:
+    - mkdir --parent -- ~/.config/nix
+    - echo "access-tokens = github.com=$GITHUB_ACCESS_TOKEN" >>
+      ~/.config/nix/nix.conf
+
+flake:show:
+  stage: info
+  allow_failure: true
+  script:
+    - nix flake show --quiet
+
+flake:check:
+  stage: check
+  script:
+    - nix flake check
+
+build:
+  stage: build
+  timeout: 8 hours
+  script:
+    - nix run --inputs-from . nixpkgs#nix-fast-build -- --flake .#ciJobs --no-nom --skip-cached --result-file result-junit.xml --result-format junit
+  artifacts:
+    when: always
+    paths:
+      - result-junit.xml
+    reports:
+      junit: result-junit.xml

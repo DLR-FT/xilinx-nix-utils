@@ -2,11 +2,11 @@ final: prev:
 let
   meta = rec {
     baseName = "xilinx-unified";
-    version = "2025.2.1_0320_0604";
+    version = "2025.2.1_0320_1111";
     installTar = final.requireFile {
       name = "FPGAs_AdaptiveSoCs_Unified_SDI_${version}.tar";
       url = "https://www.xilinx.com/";
-      hash = "sha256-nTHt15n9zrYZiHuDM33bkdDzBvwG7mA4RPlOszwB7y4=";
+      hash = "sha256-UI6sBtBuvZjvlhXPNsgyqhvgBzI6ExhFz/DWGPw/os0=";
     };
     installConfig = ./xilinx-pkgs/install-configs/xlnx-unified-2025-2-1.txt;
   };

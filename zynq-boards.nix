@@ -6,5 +6,6 @@ final: prev: {
     trenz-tebf0818-serialtrace =
       prev.callPackage ./zynq-boards/trenz-tebf0818-serialtrace/board.nix
         { };
+    zcu102-hello-world = prev.callPackage ./zynq-boards/zcu102-hello-world/board.nix { };
   };
 }

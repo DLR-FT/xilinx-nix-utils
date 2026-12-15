@@ -69,6 +69,7 @@
         trenz-arduzynq = pkgs.zynq-boards.trenz-arduzynq;
         trenz-te0706 = pkgs.zynq-boards.trenz-te0706;
         trenz-tebf0818-serialtrace = pkgs.zynq-boards.trenz-tebf0818-serialtrace;
+        zcu102-hello-world = pkgs.zynq-boards.zcu102-hello-world;
 
         zynq-options-md =
           let

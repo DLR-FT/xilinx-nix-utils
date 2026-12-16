@@ -1,0 +1,13 @@
+diff --git a/include/configs/xilinx_zynqmp.h b/include/configs/xilinx_zynqmp.h
+index 13941ba..93efd79 100644
+--- a/include/configs/xilinx_zynqmp.h
++++ b/include/configs/xilinx_zynqmp.h
+@@ -57,6 +57,8 @@
+ 	"stdin=serial\0" \
+ 	"stdout=serial,vidconsole\0" \
+ 	"stderr=serial,vidconsole\0" \
++	"initrd_high=0x70000000\0" \
++	"fdt_high=0x70000000\0" \
+ 
+ #if defined(CONFIG_DISTRO_DEFAULTS)
+ 

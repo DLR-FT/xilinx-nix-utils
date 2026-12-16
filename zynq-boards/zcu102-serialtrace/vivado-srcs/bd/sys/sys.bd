@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x0",
+      "boundary_crc": "0xE7A32F3022DED500",
       "device": "xczu9eg-ffvb1156-2-e",
       "name": "sys",
       "pfm_name": "xilinx:zcu102:zcu102-serialtrace:0.0",
@@ -12,7 +12,96 @@
     },
     "design_tree": {
       "zynq_ultra_ps_e_0": "",
-      "proc_sys_reset_0": ""
+      "proc_sys_reset_0": "",
+      "serialtrace_0": "",
+      "ilconcat_0": ""
+    },
+    "ports": {
+      "SERIAL_REFCLK_N": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "sys_SERIAL_REFCLK_N",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "156250000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "SERIAL_REFCLK_P": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "sys_SERIAL_REFCLK_P",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "156250000"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "SERIAL_TX_N": {
+        "type": "data",
+        "direction": "O",
+        "left": "0",
+        "right": "1",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default_prop"
+          }
+        }
+      },
+      "SERIAL_TX_P": {
+        "type": "data",
+        "direction": "O",
+        "left": "0",
+        "right": "1",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default_prop"
+          }
+        }
+      },
+      "LED": {
+        "direction": "O",
+        "left": "3",
+        "right": "0",
+        "parameters": {
+          "PortWidth": {
+            "value": "4",
+            "value_src": "ip_prop"
+          }
+        }
+      }
     },
     "components": {
       "zynq_ultra_ps_e_0": {
@@ -115,8 +204,11 @@
           "PSU__CRF_APB__DBG_FPD_CTRL__SRCSEL": {
             "value": "IOPLL"
           },
+          "PSU__CRF_APB__DBG_TRACE_CTRL__ACT_FREQMHZ": {
+            "value": "125.000000"
+          },
           "PSU__CRF_APB__DBG_TRACE_CTRL__FREQMHZ": {
-            "value": "250"
+            "value": "125"
           },
           "PSU__CRF_APB__DBG_TRACE_CTRL__SRCSEL": {
             "value": "IOPLL"
@@ -355,6 +447,15 @@
           "PSU__CRL_APB__PL0_REF_CTRL__SRCSEL": {
             "value": "IOPLL"
           },
+          "PSU__CRL_APB__PL1_REF_CTRL__ACT_FREQMHZ": {
+            "value": "124.987511"
+          },
+          "PSU__CRL_APB__PL1_REF_CTRL__FREQMHZ": {
+            "value": "125"
+          },
+          "PSU__CRL_APB__PL1_REF_CTRL__SRCSEL": {
+            "value": "RPLL"
+          },
           "PSU__CRL_APB__QSPI_REF_CTRL__ACT_FREQMHZ": {
             "value": "124.987511"
           },
@@ -592,6 +693,9 @@
           "PSU__ENET3__TSU__ENABLE": {
             "value": "0"
           },
+          "PSU__EN_EMIO_TRACE": {
+            "value": "1"
+          },
           "PSU__FPDMASTERS_COHERENCY": {
             "value": "0"
           },
@@ -599,6 +703,9 @@
             "value": "99.990005"
           },
           "PSU__FPGA_PL0_ENABLE": {
+            "value": "1"
+          },
+          "PSU__FPGA_PL1_ENABLE": {
             "value": "1"
           },
           "PSU__GEM3_COHERENCY": {
@@ -791,6 +898,9 @@
             "value": "0x10EE"
           },
           "PSU__PL_CLK0_BUF": {
+            "value": "TRUE"
+          },
+          "PSU__PL_CLK1_BUF": {
             "value": "TRUE"
           },
           "PSU__PMU_COHERENCY": {
@@ -999,6 +1109,18 @@
           },
           "PSU__SWDT1__RESET__ENABLE": {
             "value": "0"
+          },
+          "PSU__TRACE__INTERNAL_WIDTH": {
+            "value": "32"
+          },
+          "PSU__TRACE__PERIPHERAL__ENABLE": {
+            "value": "1"
+          },
+          "PSU__TRACE__PERIPHERAL__IO": {
+            "value": "EMIO"
+          },
+          "PSU__TRACE__WIDTH": {
+            "value": "32Bit"
           },
           "PSU__TSU__BUFG_PORT_PAIR": {
             "value": "0"
@@ -1225,15 +1347,356 @@
         "xci_path": "ip/sys_proc_sys_reset_0_0/sys_proc_sys_reset_0_0.xci",
         "inst_hier_path": "proc_sys_reset_0",
         "has_run_ip_tcl": "true"
+      },
+      "serialtrace_0": {
+        "parameters": {
+          "ACTIVE_SIM_BD": {
+            "value": "serialtrace.bd"
+          },
+          "ACTIVE_SYNTH_BD": {
+            "value": "serialtrace.bd"
+          },
+          "ENABLE_DFX": {
+            "value": "0"
+          },
+          "LIST_SIM_BD": {
+            "value": "serialtrace.bd"
+          },
+          "LIST_SYNTH_BD": {
+            "value": "serialtrace.bd"
+          },
+          "LOCK_PROPAGATE": {
+            "value": "0"
+          },
+          "TRAINING_MODULE": {
+            "value": "serialtrace.bd",
+            "value_src": "auto"
+          }
+        },
+        "ports": {
+          "sys_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "sys_zynq_ultra_ps_e_0_0_pl_clk0",
+                "value_src": "default_prop"
+              },
+              "FREQ_HZ": {
+                "value": "99990005",
+                "value_src": "user_prop"
+              },
+              "FREQ_TOLERANCE_HZ": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "INSERT_VIP": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "trace_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_CLKEN": {
+                "value": "s_axis_aclken",
+                "value_src": "strong"
+              },
+              "CLK_DOMAIN": {
+                "value": "sys_zynq_ultra_ps_e_0_0_pl_clk1",
+                "value_src": "default_prop"
+              },
+              "FREQ_HZ": {
+                "value": "124987511",
+                "value_src": "user_prop"
+              },
+              "FREQ_TOLERANCE_HZ": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "INSERT_VIP": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "INSERT_VIP": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "trace_data": {
+            "type": "data",
+            "direction": "I",
+            "left": "31",
+            "right": "0",
+            "parameters": {
+              "LAYERED_METADATA": {
+                "value": "undef",
+                "value_src": "strong"
+              }
+            }
+          },
+          "serial_refclk_p": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "sys_SERIAL_REFCLK_P",
+                "value_src": "default_prop"
+              },
+              "FREQ_HZ": {
+                "value": "156250000",
+                "value_src": "user_prop"
+              },
+              "FREQ_TOLERANCE_HZ": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "INSERT_VIP": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "serial_refclk_n": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "sys_SERIAL_REFCLK_N",
+                "value_src": "default_prop"
+              },
+              "FREQ_HZ": {
+                "value": "156250000",
+                "value_src": "user_prop"
+              },
+              "FREQ_TOLERANCE_HZ": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "INSERT_VIP": {
+                "value": "0",
+                "value_src": "strong"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "serial_tx_p": {
+            "type": "data",
+            "direction": "O",
+            "left": "0",
+            "right": "1",
+            "parameters": {
+              "LAYERED_METADATA": {
+                "value": "undef",
+                "value_src": "strong"
+              }
+            }
+          },
+          "serial_tx_n": {
+            "type": "data",
+            "direction": "O",
+            "left": "0",
+            "right": "1",
+            "parameters": {
+              "LAYERED_METADATA": {
+                "value": "undef",
+                "value_src": "strong"
+              }
+            }
+          },
+          "serial_tx_lock": {
+            "type": "data",
+            "direction": "O",
+            "parameters": {
+              "LAYERED_METADATA": {
+                "value": "undef",
+                "value_src": "strong"
+              }
+            }
+          },
+          "serial_tx_channel_up": {
+            "type": "data",
+            "direction": "O",
+            "parameters": {
+              "LAYERED_METADATA": {
+                "value": "undef",
+                "value_src": "strong"
+              }
+            }
+          },
+          "fifo_full": {
+            "type": "data",
+            "direction": "O",
+            "parameters": {
+              "LAYERED_METADATA": {
+                "value": "undef",
+                "value_src": "strong"
+              }
+            }
+          },
+          "fifo_half_full": {
+            "type": "data",
+            "direction": "O",
+            "parameters": {
+              "LAYERED_METADATA": {
+                "value": "undef",
+                "value_src": "strong"
+              }
+            }
+          }
+        },
+        "post_compiled_compname": "serialtrace_inst_0",
+        "architecture": "zynquplus",
+        "variant_info": {
+          "serialtrace.bd": {
+            "scoped_diagram": "serialtrace_inst_0.bd",
+            "design_checksum": "0x7D9070617CC659DE",
+            "ref_name": "serialtrace",
+            "ref_subinst_path": "sys_serialtrace_0",
+            "ref_type": "Block Design",
+            "source_type": "all",
+            "active": "all"
+          }
+        }
+      },
+      "ilconcat_0": {
+        "vlnv": "xilinx.com:inline_hdl:ilconcat:1.0",
+        "parameters": {
+          "IN0_WIDTH": {
+            "value": "1",
+            "value_src": "propagated",
+            "value_mode": "auto"
+          },
+          "IN1_WIDTH": {
+            "value": "1",
+            "value_src": "propagated",
+            "value_mode": "auto"
+          },
+          "IN2_WIDTH": {
+            "value": "1",
+            "value_src": "propagated",
+            "value_mode": "auto"
+          },
+          "IN3_WIDTH": {
+            "value": "1",
+            "value_src": "propagated",
+            "value_mode": "auto"
+          },
+          "NUM_PORTS": {
+            "value": "4"
+          }
+        }
       }
     },
     "nets": {
+      "SERIAL_REFCLK_N_1": {
+        "ports": [
+          "SERIAL_REFCLK_N",
+          "serialtrace_0/serial_refclk_n"
+        ]
+      },
+      "SERIAL_REFCLK_P_1": {
+        "ports": [
+          "SERIAL_REFCLK_P",
+          "serialtrace_0/serial_refclk_p"
+        ]
+      },
+      "ilconcat_0_dout": {
+        "ports": [
+          "ilconcat_0/dout",
+          "LED"
+        ]
+      },
+      "rst_1": {
+        "ports": [
+          "proc_sys_reset_0/peripheral_reset",
+          "serialtrace_0/rst"
+        ]
+      },
+      "serialtrace_0_fifo_full": {
+        "ports": [
+          "serialtrace_0/fifo_full",
+          "ilconcat_0/In3"
+        ]
+      },
+      "serialtrace_0_fifo_half_full": {
+        "ports": [
+          "serialtrace_0/fifo_half_full",
+          "ilconcat_0/In2"
+        ]
+      },
+      "serialtrace_0_serial_tx_channel_up": {
+        "ports": [
+          "serialtrace_0/serial_tx_channel_up",
+          "ilconcat_0/In1"
+        ]
+      },
+      "serialtrace_0_serial_tx_lock": {
+        "ports": [
+          "serialtrace_0/serial_tx_lock",
+          "ilconcat_0/In0"
+        ]
+      },
+      "serialtrace_0_serial_tx_n": {
+        "ports": [
+          "serialtrace_0/serial_tx_n",
+          "SERIAL_TX_N"
+        ]
+      },
+      "serialtrace_0_serial_tx_p": {
+        "ports": [
+          "serialtrace_0/serial_tx_p",
+          "SERIAL_TX_P"
+        ]
+      },
+      "trace_clk_1": {
+        "ports": [
+          "zynq_ultra_ps_e_0/pl_clk1",
+          "serialtrace_0/trace_clk",
+          "zynq_ultra_ps_e_0/pl_ps_trace_clk"
+        ]
+      },
+      "trace_data_1": {
+        "ports": [
+          "zynq_ultra_ps_e_0/ps_pl_tracedata",
+          "serialtrace_0/trace_data"
+        ]
+      },
       "zynq_ultra_ps_e_0_pl_clk0": {
         "ports": [
           "zynq_ultra_ps_e_0/pl_clk0",
           "proc_sys_reset_0/slowest_sync_clk",
           "zynq_ultra_ps_e_0/maxihpm1_fpd_aclk",
-          "zynq_ultra_ps_e_0/maxihpm0_fpd_aclk"
+          "zynq_ultra_ps_e_0/maxihpm0_fpd_aclk",
+          "serialtrace_0/sys_clk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {

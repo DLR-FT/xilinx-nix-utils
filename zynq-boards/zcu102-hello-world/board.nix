@@ -46,6 +46,8 @@ zynq-modules.mkZynqFirmware {
           ];
         };
 
+        uboot.extraPatches = [ ./patches/uboot-el2.patch ];
+
         uboot.extraConfigs = lib.mkBefore [
           "CONFIG_ENV_IS_NOWHERE=n"
           "CONFIG_ENV_IS_IN_FAT=n"

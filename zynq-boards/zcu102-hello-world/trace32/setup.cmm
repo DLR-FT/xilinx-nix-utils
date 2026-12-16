@@ -1,0 +1,43 @@
+WinCLEAR
+
+
+RESet
+SYStem.RESet
+
+SYStem.CPU ZYNQ-ULTRASCALE+-APU
+SYStem.Option TRST OFF
+SYStem.Option EnReset OFF
+
+SYStem.JtagClock 40MHz
+
+SYStem.Mode Attach
+
+Trace.Method Analyzer
+SYStem.CONFIG.TRACEPORT.Type.AURORA
+SYStem.CONFIG.TRACEPORT1.TraceSource TPIU
+
+TRACEPORT.LaneCount 2lane
+TRACEPORT.LaneSpeed 6250Mbps
+TRACEPORT.RefCLocK 1/40
+TRACEPORT.MsgBitEndian LittleEndian
+
+Analyzer.PortSize AUTO
+TPIU.PortSize 32
+TPIU.PortClock 12500Mbps
+TPIU.PortMode Continuous
+
+ETM.TImeMode CycleAccurate+External
+ETM.Clock 1200MHz
+ETM.TimeStampCLOCK 250MHz
+ETM.Trace ON
+ETM.ON
+
+; STMTrace.METHOD Analyzer
+; SystemTrace.METHOD Analyzer
+; STMTrace.AutoArm  ON
+; STMTrace.AutoInit ON
+; STM.TimeStamps ON
+; STM.PrintfTraceFormat Kernel
+; STM.ON
+; 
+; STMTrace.Init

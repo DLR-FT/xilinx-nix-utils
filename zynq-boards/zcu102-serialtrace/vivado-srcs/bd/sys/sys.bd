@@ -4,7 +4,7 @@
       "boundary_crc": "0x0",
       "device": "xczu9eg-ffvb1156-2-e",
       "name": "sys",
-      "pfm_name": "xilinx:zcu102:zcu102-hello-world:0.0",
+      "pfm_name": "xilinx:zcu102:zcu102-serialtrace:0.0",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
       "tool_version": "2025.2.1",

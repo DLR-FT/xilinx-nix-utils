@@ -13,7 +13,7 @@ zynq-modules.mkZynqFirmware {
         plat = "zynqmp";
 
         hwplat.package = stdenvNoCC.mkDerivation (finalAttrs: {
-            name = "zcu102-hello-world-hwplat";
+            name = "zcu102-serialtrace-hwplat";
 
             src = null;
 
@@ -26,8 +26,8 @@ zynq-modules.mkZynqFirmware {
                 runHook preInstall
 
                 mkdir $out
-                cp -- ${./zcu102-hello-world.xsa} $out/zcu102-hello-world.xsa
-                cp -- ${./zcu102-hello-world.bit} $out/zcu102-hello-world.bit
+                cp -- ${./zcu102-serialtrace.xsa} $out/zcu102-serialtrace.xsa
+                cp -- ${./zcu102-serialtrace.bit} $out/zcu102-serialtrace.bit
 
                 runHook postInstall
             '';
@@ -35,8 +35,8 @@ zynq-modules.mkZynqFirmware {
             dontFixup = true;
 
             passthru = {
-                xsa = "${finalAttrs.finalPackage.out}/zcu102-hello-world.xsa";
-                bit = "${finalAttrs.finalPackage.out}/zcu102-hello-world.bit";
+                xsa = "${finalAttrs.finalPackage.out}/zcu102-serialtrace.xsa";
+                bit = "${finalAttrs.finalPackage.out}/zcu102-serialtrace.bit";
             };
         }); 
 
